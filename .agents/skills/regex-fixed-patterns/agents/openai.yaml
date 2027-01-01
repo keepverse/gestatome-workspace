@@ -1,0 +1,4 @@
+interface:
+  display_name: "Regex pattern cố định"
+  short_description: "Chỉ parse tag, schema, log máy"
+  default_prompt: "Dùng $regex-fixed-patterns khi đọc tag hoặc định dạng máy đã khai."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Mode · Lead và chơi thử"
+  short_description: "Giao việc, chơi thử bản cài và kiểm bằng chứng"
+  default_prompt: "Dùng $game-delivery-lead để lập kế hoạch, điều phối worker và kiểm nghiệm Game Mode trên bản cài riêng."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đầu ra agent có cấu trúc"
+  short_description: "Ép schema, tool, json_schema cho đề nghị ghi sổ"
+  default_prompt: "Dùng $agent-structured-output khi LLM phải phát dữ liệu máy đọc được."

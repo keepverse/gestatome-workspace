@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đầu vào sim engine"
+  short_description: "Sim chỉ nhận đề nghị agent tạo, đã ép schema"
+  default_prompt: "Dùng $sim-engine-input khi nối ý định người chơi hoặc đề nghị GM vào sim."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tư duy kiến trúc"
+  short_description: "Giữ vòng người dùng đi hết trước khi kết luận"
+  default_prompt: "Dùng $architecture-thinking để kiểm vòng người dùng đi hết trước khi kết luận kiến trúc, nguyên nhân lặp, hoặc không viết lại."

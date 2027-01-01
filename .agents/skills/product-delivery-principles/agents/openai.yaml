@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Delivery Principles"
+  short_description: "Bàn giao tính năng từ yêu cầu đến người dùng cuối"
+  default_prompt: "Dùng $product-delivery-principles để kiểm tra việc bàn giao tính năng này từ yêu cầu gốc đến kết quả người dùng nhận được."

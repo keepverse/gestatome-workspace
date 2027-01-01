@@ -1,0 +1,24 @@
+# Index of thinking errors
+
+Read the skill [architecture-thinking](SKILL.md) first. This table maps a situation to the right error when concluding, auditing, or explaining why a failure repeats.
+
+Wrong thinking differs from wrong process. Spawning the wrong worker, recutting early, or a brief missing a SHA are process errors. Swapping the question, taking a diagram as a running system, or taking one gate as the whole loop: those are thinking errors. Doing every process step correctly still leaves room to think wrongly.
+
+| When you see | Thinking error | What to do before concluding |
+|---|---|---|
+| The question is architecture / recurring cause / SOLID forcing a rewrite; the answer talks about toast, stripper, Home, Bookmarks | **Swapping the question.** A hard question gets replaced by one that already has an answer | Keep the original question. The symptom of the previous attempt is a lead |
+| You read four authorities, SOLID, "one writer", then conclude you understand the architecture | **Reading names as understanding.** Class names get taken for the ability to predict the default path | Predict what the player does: pay, travel, receive an item, get refused. Check against the running build |
+| The design says "LLM proposes, engine writes", or H3 / `prose` / A5 is written down, then the loop is treated as running | **Diagram mistaken for running system.** Intent and the "not yet installed" parts get read as a live system | Separate design written down from code running on the build the player receives |
+| `cannot-afford` matches the balance; no tag; Travel UI moves Here; then written "not an engine bug" | **Local rule taken as whole result.** One correct step gets taken as the whole user task done | The result is a journey. A local rule only locates the break |
+| HTTP stub `pay`/`buy` returns `ok` when the command already has correct grammar; fixture saved; test self-set | **Substitute evidence.** A gate that bypassed intent compilation gets taken as the whole loop | Name the evidence correctly. Only the default path with a real GM checks the loop |
+| The last playthrough hurt at machine text / toast, so the audit only covers the read gate | **Symptom defines the object.** The object gets reduced to the place that just hurt | The object is the loop intent → data received → receipt → matching result |
+| The brief or answer already says "no rewrite" / "core is correct" before survey is done | **Locking early.** The conclusion comes before evidence, then later evidence gets stuffed into the old conclusion | Reopen when the default path still slips. Do not bring the answer into the brief |
+| The loop breaks; the conclusion is "GM missing a tag", "player traveled wrong", "test data too narrow" | **Shifting responsibility.** The architecture contract gets pushed onto an outside agent | Ask whether the system turns intent into data it accepts, and whether a refusal gets narrated back |
+| Recut / spawn / "check the whole loop" rules added, then the bug treated as fixed | **Checklist replacing rethinking.** A new process does not repair a conclusion that was already skewed | Run the six questions in the skill. Correct process does not prove correct thinking |
+| Patching toast, stripper, one refusal code, then treating the LLM–sim seam as closed | **Patching the nearest gate.** The nearest pain gets taken as the break in the loop | The seam closes when intent becomes accepted data or a readable refusal, and the next turn narrates per the receipt |
+| Defining regex, keywords, or heuristics on player text or LLM prose to produce sim commands | **Regex on natural language.** A fixed pattern gets taken as understanding intent | Load [natural-language-processing](../natural-language-processing/SKILL.md). The agent creates structured input. Regex only reads patterns the machine already declared |
+| Fixture, fake agent, or green unit test, then concluding prompt/context/LLM–sim seam is correct | **Not running the LLM.** The plumbing gets taken as model behavior | Load [llm-state-machine](../llm-state-machine/SKILL.md). Call the default GM. Score proposal, ledger, narration, HUD |
+
+## Related project skills
+
+The Studio skill index is at [INDEX.md](../INDEX.md). This thinking stands before concluding. Delivery reads [product-delivery-principles](../product-delivery-principles/SKILL.md). Game Mode Lead reads [game-delivery-lead](../game-delivery-lead/SKILL.md). For player text, LLM prose, or sim input read [natural-language-processing](../natural-language-processing/SKILL.md). For editing prompts, context, or checking the LLM–sim seam read [llm-state-machine](../llm-state-machine/SKILL.md).

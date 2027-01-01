@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM và state machine"
+  short_description: "Prompt/context chỉ đúng sau khi chạy LLM thật"
+  default_prompt: "Dùng $llm-state-machine khi sửa prompt, context, chỗ nối LLM-sim, hoặc khi định lấy fixture làm bằng chứng LLM đã đúng."

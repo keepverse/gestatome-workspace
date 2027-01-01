@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xử lý ngôn ngữ tự nhiên"
+  short_description: "Regex chỉ pattern cố định; sim nhận dữ liệu agent tạo"
+  default_prompt: "Dùng $natural-language-processing khi xử lý chữ người chơi, văn LLM, hoặc đầu vào sim engine."
