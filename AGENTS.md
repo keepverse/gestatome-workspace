@@ -1,43 +1,30 @@
 # Working in the GestaTome workspace coordinator
 
-This repository is a workspace coordinator, not a product repository. It
-holds only `workspace.yaml`, bootstrap/check scripts, and coordination
-docs. Sibling repositories remain independent Git repositories.
+This repository is a thin coordinator, modeled on the Keepverse root: it
+holds coordination documentation only. Every sibling below is an
+independent Git repository.
 
 ## Hard rules
 
-- **No submodules.** Do not add Keepverse siblings, `marinara-engine`,
-  `vcmi`, or `gestatome` as submodules of this coordinator.
+- **No submodules and no workspace pin manifest.** Do not add siblings as
+  submodules, and do not invent a coordinator-owned pin/bootstrap system.
+  Each sibling resolves its own dependencies and releases.
 - **Keepverse is the whole sibling set.** Never represent Keepverse by
-  `gk-core` alone; the workspace includes `gk-workflow`, `gk-web`,
-  `gk-forge`, `gk-fusion`, `gk-data`, `gk-content`, `gk-assets`,
-  `gk-tests`, and `gk-vcmi` beside `gk-core`.
-- **No sibling source in git.** Sibling directories are ignored here. Never
-  `git add` a sibling tree or copy its code into the coordinator.
-- **Manifest is the reproducibility contract.** `workspace.yaml` records
-  each sibling's remote, relative path, role, visibility, and exact commit.
-  A pin bump is one coordinator commit after the sibling change exists in
-  the sibling repository.
-- **Each sibling owns its lifecycle.** Build, test, CI, release, branching,
-  and history live in that sibling repository. The coordinator must not
-  duplicate another repo's workflow or gate list.
-- **Private means fail closed.** Public CI verifies the manifest without
-  cloning private siblings. Local bootstrap requires credentials for
-  private siblings and must report the missing repository by name.
+  `gk-core` alone; it includes `gk-workflow`, `gk-web`, `gk-forge`,
+  `gk-fusion`, `gk-data`, `gk-content`, `gk-assets`, `gk-tests`, and
+  `gk-vcmi` beside `gk-core`.
+- **No sibling source in this repository.** Sibling directories are named
+  in `.gitignore` and must never be copied or committed here.
+- **Each sibling owns its lifecycle.** History, branches, CI, tests,
+  releases, and access rules live in that sibling repository.
+- **Explore, reason, plan, then act.** Read the owning repo's own guides
+  before changing integration assumptions; do not infer one system's
+  model from a single folder.
 - **Docs and code tokens are English.** No secrets, local paths, saves,
   credentials, or private prompts in this repository.
 
-## Commands
-
-```bash
-node scripts/bootstrap-workspace.mjs --dry-run
-node scripts/bootstrap-workspace.mjs
-node scripts/check-workspace.mjs
-```
-
 ## Decisions
 
-Architecture changes to the workspace layout require an ADR in
-`gestatome/docs/adr/` or a successor coordinator decision record linked from
-the manifest change. Product architecture decisions belong to the owning
-sibling repository.
+Product architecture decisions belong to the owning sibling repository.
+Workspace-layout decisions are recorded as ADRs in
+`gestatome/docs/adr/`; this coordinator does not duplicate them.

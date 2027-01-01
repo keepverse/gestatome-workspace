@@ -1,6 +1,4 @@
-# Independent sibling repositories are materialized workspaces, not source
-# owned by this coordinator repository. Keepverse is the whole sibling set,
-# never gk-core alone.
+# Independent sibling repositories, following the Keepverse root model.
 /gestatome/
 /keepverse/
 /gk-core/
@@ -38,3 +36,6 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+__pycache__/
+*.py[cod]
+*$py.class

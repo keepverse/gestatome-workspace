@@ -1,18 +1,19 @@
 # GestaTome Workspace
 
-This repository coordinates the GestaTome multi-repository workspace. It is
-not a monorepo and contains no product source code.
+Coordinator repository for the GestaTome multi-repository workspace. It
+follows the Keepverse root model: this repository holds only coordination
+documentation, and every product below is an independent Git repository
+ignored here.
 
-Each sibling is an independent Git repository with its own history,
-branches, workflows, and releases:
+## Siblings
 
 | Path | Repository | Role |
 |---|---|---|
 | `gestatome/` | `keepverse/gestatome` | Public product layer |
 | `keepverse/` | `keepverse/gk-workflow` | Keepverse workspace coordinator |
-| `gk-core/` | `keepverse/gk-core` | Deterministic engine |
+| `gk-core/` | `keepverse/gk-core` | Keepverse deterministic engine |
 | `gk-web/` | `keepverse/gk-web` | Keepverse browser client |
-| `gk-forge/` | `keepverse/gk-forge` | Keepverse content generators and seedsmith |
+| `gk-forge/` | `keepverse/gk-forge` | Keepverse generators and seedsmith |
 | `gk-fusion/` | `keepverse/gk-fusion` | Optional Keepverse bridge |
 | `gk-data/` | `keepverse/gk-data` | Private Keepverse content pack |
 | `gk-content/` | `keepverse/gk-content` | Private Keepverse content |
@@ -22,44 +23,32 @@ branches, workflows, and releases:
 | `marinara-engine/` | `keepverse/marinara-engine` | Clean LLM frontend fork |
 | `vcmi/` | `keepverse/vcmi` | Optional world-map bridge |
 
-Keepverse is the full sibling set above. `gk-core` is only the deterministic
-engine repository inside that workspace; it must never be used as shorthand
-for all of Keepverse.
+Keepverse is the full sibling set above. `gk-core` is only the engine
+repository inside it and must never stand in for all of Keepverse.
 
-`workspace.yaml` is the reproducible manifest. It records every sibling's
-remote, relative path, role, and exact commit. The sibling directories are
-ignored by this coordinator repository.
+## Setup
 
-## Bootstrap
+Clone each sibling beside this coordinator, using its own remote and
+branch rules:
 
-Materialize the workspace at the recorded revisions:
-
-```bash
-node scripts/bootstrap-workspace.mjs
+```powershell
+git clone https://github.com/keepverse/gestatome.git gestatome
+git clone https://github.com/keepverse/gk-workflow.git keepverse
+git clone https://github.com/keepverse/gk-core.git gk-core
+git clone https://github.com/keepverse/gk-web.git gk-web
+git clone https://github.com/keepverse/gk-forge.git gk-forge
+git clone https://github.com/keepverse/gk-fusion.git gk-fusion
+git clone https://github.com/keepverse/gk-data.git gk-data
+git clone https://github.com/keepverse/gk-content.git gk-content
+git clone https://github.com/keepverse/gk-assets.git gk-assets
+git clone https://github.com/keepverse/gk-tests.git gk-tests
+git clone https://github.com/keepverse/gk-vcmi.git gk-vcmi
+git clone https://github.com/keepverse/marinara-engine.git marinara-engine
+git clone https://github.com/keepverse/vcmi.git vcmi
 ```
 
-Preview the clones and checkouts without changing the filesystem:
-
-```bash
-node scripts/bootstrap-workspace.mjs --dry-run
-```
-
-Verify the manifest and any materialized sibling checkouts:
-
-```bash
-node scripts/check-workspace.mjs
-```
-
-## Rules
-
-- Do not add sibling source trees as submodules of the coordinator.
-- Do not commit sibling code into this repository.
-- Update a sibling in its own repository first. Then update its exact
-  revision in `workspace.yaml` in this coordinator repository.
-- Private siblings are not required for public CI. Public bootstrap may
-  skip a private sibling only when explicitly requested; the default
-  bootstrap fails closed if a required private repository cannot be cloned.
-- A fresh workspace must be reproducible from this manifest on another
-  machine, subject to each sibling repository's access policy.
+Private siblings require the credentials normally used for those
+repositories. There is no workspace-wide pin manifest and no coordinator
+bootstrap script: each sibling owns its history, CI, and releases.
 
 See `AGENTS.md` for the operating rules.
