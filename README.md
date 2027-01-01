@@ -57,11 +57,14 @@ git -C marinara-engine remote add upstream https://github.com/Pasta-Devs/Marinar
 git -C vcmi remote add upstream https://github.com/vcmi/vcmi.git
 ```
 
-A plain clone lands on each fork's default branch (`main` for Marinara,
-`develop` for VCMI) — the `-b keepverse/dev` flags above are what put you
-on the work branches the table below mandates. The `upstream` remotes are
-likewise created here because the absorb procedure below needs them;
-a clone only ever creates `origin`.
+Every clone above targets **our fork** under `keepverse/` — never the
+upstream originals. A plain clone lands on each fork's default branch
+(`main` for Marinara, `develop` for VCMI) — the `-b keepverse/dev` flags
+are what put you on the work branches the table below mandates. The
+`upstream` remotes added afterwards point at the original projects
+(`Pasta-Devs/Marinara-Engine`, `vcmi/vcmi`) and exist only as fetch
+sources for absorbing upstream changes into `keepverse/dev`; you never
+clone from them and never push to them.
 
 Private siblings (`gk-data`, `gk-content`) require the credentials normally
 used for those repositories and fail by name without them. There is no
@@ -92,14 +95,14 @@ are small.
   into a coordinator or parent.
 - **Update a sibling:** `git -C <sibling> pull` in that sibling only.
   There is no workspace-wide pin to bump.
-- **Absorb upstream (forks):** with the `upstream` remote added during
-  Setup, fetch it (`git -C <fork> fetch upstream`), merge `upstream/main`
-  (Marinara; its current line is past the pinned v2.5.4) or
-  `upstream/develop` (VCMI) into `keepverse/dev`, resolve conflicts only
-  at the hook layer, run that repo's build + regression suite, then
-  promote: Marinara `keepverse/dev` → `main` by reviewed merge;
-  VCMI work stays on `keepverse/dev` (its predecessor
-  `story-teller-direct-load` is retired once `keepverse/dev` advances).
+- **Absorb upstream (forks):** your working clone always comes from our
+  fork (`origin` = `keepverse/...`). The `upstream` remote added during
+  Setup is fetch-only, for absorbing the original project's changes:
+  fetch it (`git -C <fork> fetch upstream`), merge `upstream/main`
+  (Marinara) or `upstream/develop` (VCMI) into `keepverse/dev`, resolve
+  conflicts only at the hook layer, run that repo's build + regression
+  suite, then promote: Marinara `keepverse/dev` → `main` by reviewed
+  merge; VCMI work stays on `keepverse/dev`.
 - **Verify the product repo:** `node scripts/check-submodules.mjs` and
   `node scripts/check-locales.mjs` inside `gestatome/` (both also run in CI).
 - **Before concluding a task:** say what you ran, what you did not run,
