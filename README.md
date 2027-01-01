@@ -25,8 +25,8 @@ gestatome-workspace/            (this coordinator repo)
     gk-assets/                  keepverse/gk-assets — art pipeline
     gk-tests/                   keepverse/gk-tests — cross-repo suites
     gk-vcmi/                    keepverse/gk-vcmi — Keepverse VCMI bridge
-  marinara-engine/              keepverse/marinara-engine — clean LLM fork
-  vcmi/                         keepverse/vcmi — optional world bridge
+  marinara-engine/              keepverse/marinara-engine — clean LLM fork (private)
+  vcmi/                         keepverse/vcmi — optional world bridge (branch story-teller-direct-load)
 ```
 
 Keepverse is the whole nested set under `gk-workflow/`. `gk-core` is only the
@@ -34,10 +34,12 @@ engine repository inside it and must never stand in for all of Keepverse.
 
 ## Setup
 
-Clone the top-level siblings beside this coordinator, then clone the
-Keepverse repositories **inside** `gk-workflow/`:
+Clone this coordinator first, then the top-level siblings beside it, then
+the Keepverse repositories **inside** `gk-workflow/`:
 
 ```powershell
+git clone https://github.com/keepverse/gestatome-workspace.git gestatome-workspace
+cd gestatome-workspace
 git clone https://github.com/keepverse/gestatome.git gestatome
 git clone https://github.com/keepverse/gk-workflow.git gk-workflow
 git clone https://github.com/keepverse/gk-core.git gk-workflow/gk-core
@@ -50,11 +52,12 @@ git clone https://github.com/keepverse/gk-assets.git gk-workflow/gk-assets
 git clone https://github.com/keepverse/gk-tests.git gk-workflow/gk-tests
 git clone https://github.com/keepverse/gk-vcmi.git gk-workflow/gk-vcmi
 git clone https://github.com/keepverse/marinara-engine.git marinara-engine
-git clone https://github.com/keepverse/vcmi.git vcmi
+git clone -b story-teller-direct-load https://github.com/keepverse/vcmi.git vcmi
 ```
 
-Private siblings require the credentials normally used for those
-repositories. There is no workspace-wide pin manifest and no coordinator
-bootstrap script: each sibling owns its history, CI, and releases.
+Private siblings (`gk-data`, `gk-content`, `marinara-engine`) require the
+credentials normally used for those repositories and fail by name without
+them. There is no workspace-wide pin manifest and no coordinator bootstrap
+script: each sibling owns its history, CI, and releases.
 
 See `AGENTS.md` for the operating rules.
