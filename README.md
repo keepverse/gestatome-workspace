@@ -25,8 +25,8 @@ gestatome-workspace/            (this coordinator repo)
     gk-assets/                  keepverse/gk-assets — art pipeline
     gk-tests/                   keepverse/gk-tests — cross-repo suites
     gk-vcmi/                    keepverse/gk-vcmi — Keepverse VCMI bridge
-  marinara-engine/              keepverse/marinara-engine — clean LLM fork (public once the cleared tree is published)
-  vcmi/                         keepverse/vcmi — optional world bridge, public fork (branch story-teller-direct-load)
+  marinara-engine/              keepverse/marinara-engine — clean LLM fork (public)
+  vcmi/                         keepverse/vcmi — optional world bridge, public fork (work branch keepverse/dev)
 ```
 
 Keepverse is the whole nested set under `gk-workflow/`. `gk-core` is only the
@@ -56,10 +56,48 @@ git clone -b story-teller-direct-load https://github.com/keepverse/vcmi.git vcmi
 ```
 
 Private siblings (`gk-data`, `gk-content`) require the credentials normally
-used for those repositories and fail by name without them.
-`marinara-engine` is currently private only until its cleared, NSFW-free
-fork tree is published; it is intended to be public. There is no
+used for those repositories and fail by name without them. There is no
 workspace-wide pin manifest and no coordinator bootstrap script: each
 sibling owns its history, CI, and releases.
+
+## Which branch you work on (read before editing anything)
+
+| Repository | Work on | Never commit directly to | Notes |
+|---|---|---|---|
+| `gestatome` | `main` | — | Product layer. Small, docs-first repo; its CI guards run there. |
+| `gk-workflow` | `main` | — | Keepverse coordinator root (docs/tooling only). |
+| `gk-core` | its active dev branch (`main` today) | — | Engine. Its own `AGENTS.md` is binding. |
+| `gk-web`, `gk-forge`, `gk-fusion`, `gk-assets`, `gk-tests`, `gk-vcmi` | their `main` | — | Each owns its CI and releases. |
+| `gk-data`, `gk-content` | their `main` | — | Private content. Rules live in those repos. |
+| `marinara-engine` | **`keepverse/dev`** | `main` | `main` = clean upstream v2.5.4 release line. Promote `keepverse/dev` → `main` deliberately; absorb upstream into `keepverse/dev` via the `upstream` remote. |
+| `vcmi` | **`keepverse/dev`** | upstream branches | Full upstream fork (default `develop`). StoryTeller layer lives on `keepverse/dev`; `story-teller-direct-load` is its predecessor tip. |
+
+If you are unsure which branch a repo wants, stop and check that repo's own
+`AGENTS.md`/README before editing. Fork rule: code in fork-owned files,
+thin marked hooks in upstream files, merge upstream early while deltas
+are small.
+
+## Daily operations
+
+- **Status across siblings:** `git -C <sibling> status` per repo you
+  touched. Commit in the owning repo first; never stage sibling source
+  into a coordinator or parent.
+- **Update a sibling:** `git -C <sibling> pull` in that sibling only.
+  There is no workspace-wide pin to bump.
+- **Absorb upstream (forks):** fetch from the `upstream` remote into
+  `keepverse/dev`, resolve at the hook layer, run that repo's build +
+  regression suite, then promote to its release branch.
+- **Verify the product repo:** `node scripts/check-submodules.mjs` and
+  `node scripts/check-locales.mjs` inside `gestatome/` (both also run in CI).
+- **Before concluding a task:** say what you ran, what you did not run,
+  and which siblings you touched. A claim without that line is unfinished.
+
+## What must never happen
+
+- Sibling source appearing in this coordinator's `git ls-files`.
+- A `gk-*` folder at this workspace root (they belong in `gk-workflow/`).
+- Commits to `marinara-engine/main` or to upstream branches of `vcmi`.
+- A second copy of a sibling kept "just in case" — one source per repo,
+  inside this workspace, edited there.
 
 See `AGENTS.md` for the operating rules.
