@@ -1,11 +1,12 @@
-# GestaTome — play a story, keep the book
+# GestaTome — play the world, keep the book
 
 **Where deeds become a tome.**
 
-GestaTome is an open-source system for playing a story inside a simulated
-world — and keeping it. You act in the world, the world answers with
-consequences that *actually happened*, and your whole session is bound
-into a book you can hand to anyone: *this is what I did.*
+GestaTome is an open-source **simulation game**: you and an LLM explore a
+living world together, act in it freely, and write a story that is
+unmistakably yours. The world pushes back with consequences that *actually
+happened* — and when the session ends, it is bound into a book you can
+hand to anyone: *this is what I did.*
 
 - **Gesta** — Latin for "deeds done" (*Gesta Romanorum*, the medieval
   collection of deed-stories).
@@ -13,8 +14,11 @@ into a book you can hand to anyone: *this is what I did.*
 
 ## Why this is different
 
-Most AI roleplay forgets, fudges numbers, and tells you things that never
-happened in its own world. GestaTome separates the two jobs cleanly:
+What you download and play is a **game with a living simulation** — the
+LLM is your co-player and narrator, not the game itself. Most AI roleplay
+tools get this backwards: the model invents the world, fudges the numbers,
+and tells you things that never happened in it. GestaTome separates the
+two jobs cleanly:
 
 - **A deterministic engine holds the truth.** Location, time, inventory,
   prices, health, money — computed and stored by code, never invented by
@@ -71,13 +75,14 @@ and quietly rewrite what happened — and there is no way to check. The
 numbers drift, the inventory disagrees with the story, and a finished
 session cannot be handed to anyone as a faithful record.
 
-GestaTome's vision is to make the played story **provable**: a world
-simulated by deterministic code, narrated by a language model that can
-only tell the story of what the engine did, and bound at the end into a
-book assembled from receipts. Play is ephemeral by nature; the tome is
-not. A session you played last year should still read correctly today,
-and anyone holding the book should be able to trust that what it says
-is what happened.
+GestaTome's vision is a **simulation game you co-play with an LLM and
+keep as a book**: a world simulated by deterministic code, explored
+freely by you and the narrator together, where every deed is recorded
+and the finished session is bound into a tome assembled from receipts.
+Play is ephemeral by nature; the tome is not. A session you played last
+year should still read correctly today, and anyone holding the book
+should be able to trust that what it says is what happened — because
+the game, not the storyteller, decided what happened.
 
 Three commitments follow from that vision, and they are not negotiable
 (aspirations may change; these do not):
