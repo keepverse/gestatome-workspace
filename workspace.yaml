@@ -23,7 +23,7 @@ repositories:
   - id: gestatome
     path: gestatome
     remote: https://github.com/keepverse/gestatome.git
-    ref: c104dc5e1f1a3c56980e66929db46f3916e3722f
+    ref: 61fbcaa3f871f12b0aca13bf46046bcecb1be489
     role: public-product-layer
     visibility: public
 
