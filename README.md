@@ -12,12 +12,6 @@ hand to anyone: *this is what I did.*
   collection of deed-stories).
 - **Tome** — the book those deeds become.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/keepverse/marinara-engine/keepverse/dev/docs/screenshots/Desktop_Roleplay_View.png" width="90%" alt="Roleplay view in the Marinara frontend"/>
-  <br/>
-  <sub>Roleplay view (upstream Marinara capture, temporary placeholder — GestaTome session footage will replace it).</sub>
-</p>
-
 ## What you actually do
 
 1. **Create your character and step into the world** — a persistent
