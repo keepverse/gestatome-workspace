@@ -1,240 +1,112 @@
 # GestaTome — play the world, keep the book
 
-**Where deeds become a tome.**
+**An open-source fantasy RPG where an AI tells the story, and a real game engine decides what happened.**
 
-GestaTome is an open-source **simulation game** you play with an AI
-storyteller: explore a living world, act freely, and tell a story that
-is unmistakably yours. The world answers with consequences that *actually
-happened* — and when the session ends, it is bound into a book you can
-hand to anyone: *this is what I did.*
+<!-- Banner and gameplay images go here once the interface is settled. -->
 
-- **Gesta** — Latin for "deeds done" (*Gesta Romanorum*, the medieval
-  collection of deed-stories).
-- **Tome** — the book those deeds become.
+Most AI storytellers forget your inventory, invent your victories and lose
+track of the time. In GestaTome they cannot. Every move you make goes
+through a deterministic game engine. The engine decides, writes a receipt,
+and only then does the narrator speak. When your session ends, those
+receipts become a book of what you really did.
 
-## What you actually do
+*Gesta* is Latin for "deeds done". A *tome* is where they end up.
 
-1. **Create your character and step into the world** — a persistent
-   simulation with places, people, items, prices, and time that keep
-   moving whether you watch them or not.
-2. **Play turn by turn.** Travel, fight, trade, ask, persuade. The
-   storyteller reads the world as it is, proposes what happens next,
-   and the engine decides what *really* happens — accepting it or
-   refusing it with a reason you can see.
-3. **Watch it stick.** HP, money, inventory, location, reputation: if
-   it changed in the story, it changed in the world. Close the game,
-   come back tomorrow — the same world is waiting.
-4. **Finish the session, keep the book.** Your deeds are bound into a
-   tome assembled from the engine's own records — a coherent book
-   someone who never played can read start to finish.
+> **Early development.** You can play tactical battles today. The
+> storyteller and the engine both run, and connecting them is the work
+> in progress. There is no packaged release yet.
 
-## Why this is different
+## What makes it different
 
-What you download and play is a **game with a living simulation** — the
-LLM is your co-player and narrator, not the game itself. Most AI
-roleplay tools get this backwards: the model invents the world, fudges
-the numbers, and tells you things that never happened in it. GestaTome
-separates the two jobs:
+- **A world that cannot be talked into things.** Health, gold, items,
+  place and time are computed by code. If the engine refuses your move,
+  the story says so.
+- **A storyteller free to be dramatic.** The AI never does the arithmetic,
+  so it can spend its words on the scene.
+- **A book at the end.** Your playthrough becomes something you can hand
+  to a friend who never played.
+- **Yours to run and change.** It runs on your machine with no account.
+  Worlds are content packs, and you can load several together.
 
-- **A deterministic engine holds the truth.** Location, time,
-  inventory, prices, health, money — computed and stored by code,
-  never invented by the model. Every turn it validates what you asked
-  for, writes the new state (or refuses, with a reason), and issues a
-  **receipt**.
-- **The LLM only proposes and narrates.** It reads the current state,
-  proposes a structured action, then tells the story of what the engine
-  *actually did*, per receipt. It never does arithmetic and never
-  manages the world state machine on its own.
-- **The book is assembled from receipts.** Because every turn leaves an
-  immutable record, the story you read back always matches the state
-  that really happened — refusals included, told as refusals.
+## What you can play today
 
-The result: a game you can trust, and a narrator that can be lyrical
-without lying.
+| | State |
+|---|---|
+| **Legion battles** — deploy an army on a hex field and fight an enemy that plays its own turns, with seven unit types from spearmen to seraphs | Playable in the browser |
+| **Creatures, items, passive trees, world map** — the larger RPG systems | Working in the engine with the `sunpetal` pack; screens are still changing |
+| **AI storyteller** — characters, lorebooks, agents and scenes | Runs on its own; bring your own model |
+| **The storyteller playing by the engine's rules** | Next milestone |
+| **Save, reopen and continue the same story** | Planned |
+| **Your session as a finished book** | Planned |
+| **Heroes III maps as worlds**, using your own copy of the game | Planned; the bridge exists |
 
-## Three pillars
+The milestones, each with its own test for "done", are in
+[vertical slices](https://github.com/keepverse/gestatome/blob/main/docs/vertical-slices.md).
 
-### A world that remembers
+## Play a battle now
 
-The simulation is real code, not vibes: turn-based party combat, world
-simulation, economy, progression, achievements, dungeons, expeditions,
-and trade are computed by the engine (`gk-core`). Save your session,
-close it, reopen it next week — same world, same story, no duplicated
-receipts and no double charges. What the engine refused, the story
-cannot pretend happened.
+You need Git, Node.js 22 or newer and the .NET 8 SDK. In bash or zsh:
 
-### Play with a storyteller
+```bash
+git clone https://github.com/keepverse/gk-workflow.git && cd gk-workflow
+for r in core web data content; do git clone https://github.com/keepverse/gk-$r.git; done
+(cd gk-web/web/fusion-rpg-web && npm ci && npm run build)
+cd gk-core && dotnet run --project src/FusionRpg.Server
+```
 
-Your narrator is a full roleplay frontend, not a chat box: persistent
-characters and personas, an AI agent system, generated scene imagery,
-lorebooks, and a game shell that keeps the conversation, the state,
-and the HUD in one place (`marinara-engine`, deeply modified from
-upstream Marinara). Talk out of character to plan, ask the narrator to
-stage a scene, or just play — everything is connected.
+Open <http://127.0.0.1:5088/legion.html>, place your army and start the
+battle. For the storyteller and the whole workspace, follow the
+[setup guide](docs/setup.md).
 
-### Your session becomes a book
+## Help build it
 
-Most sessions evaporate when you close the tab. Here, every turn lands
-in an immutable receipt ledger, and the finished session is bound from
-those receipts into a readable tome — exportable, shareable, and
-faithful. Refusals appear as refusals; gaps stay visible instead of
-being narrated over. Play is ephemeral by nature; the tome is not.
+The project is young, so a small contribution shows. You do not need to
+know the whole codebase:
 
-## This game is for you if…
+- **Artists:** units, characters and backgrounds are placeholders now.
+- **Writers and designers:** a content pack is JSON with a manifest. You
+  can add a world without writing engine code.
+- **Developers:** C# for the engine, TypeScript and React for the clients.
+- **Players:** play a battle and tell us what was confusing.
 
-- you love Heroes III and want to replay familiar maps in a world that
-  remembers what you did between battles;
-- you enjoy roleplay with an AI narrator but are tired of invented
-  inventories, drifting clocks, and stories that contradict themselves;
-- you want your playthrough to end as something you can keep — a book
-  of your deeds, not a scrollback you will never reread.
+Start with the [contributing guide](CONTRIBUTING.md), or
+[open an issue](https://github.com/keepverse/gestatome-workspace/issues/new/choose)
+with a question or an idea.
 
-## Game features
+## How the project is laid out
 
-What you can actually do in the game, system by system. Items marked
-**[roadmap]** are the slices still being built (see Roadmap below);
-everything else is implemented in the repositories linked here.
-
-**World & simulation**
-- A persistent simulated world that remembers: where you are, what time
-  it is, and what has happened survive save/close/reopen. **[roadmap]**
-  the full close-and-reopen loop is Slice 2.
-- Every action you take — accepted or refused — is recorded by the
-  engine; refused actions change nothing and are told as refusals.
-  **[roadmap]** proven end to end in Slice 1.
-- World maps and regions you move through turn by turn, with a bridge
-  to native maps (VCMI fork) speaking the same record language.
-  **[roadmap]** Slice 5.
-
-**Characters & progression**
-- Character sheets you can read at a glance: core attributes, derived
-  stats, status effects, auras, and traits — in the browser HUD.
-- Experience, levels, achievements, build presets, and a passive-tree
-  progression system you shape to your playstyle.
-- Cultivation as the first growth track on the Keepverse profile.
-
-**Combat & encounters**
-- Turn-based party combat on a grid: targeting, damage, status
-  effects, reactions, and loot — all computed by the engine, narrated
-  after the fact.
-- Commanders and parties: recruit companions, assign roles, and watch
-  them act by the same rules as you.
-- Dungeons, expeditions, and seeded encounters with loot and trade
-  economies attached.
-
-**Items, trade & economy**
-- A deep item system: affixes, rarities, uniques, gems, and containers,
-  with a shop/trade economy whose prices the engine computes — never
-  the narrator.
-- Your companions' bags and trade surfaces, right in the client.
-
-**Storytelling layer**
-- A full roleplay frontend: persistent characters and personas,
-  lorebooks, an AI agent system, scene imagery, and exportable session
-  data.
-- Narration bound to the record: the story you read is assembled from
-  what the engine did, turn by turn. **[roadmap]** the exported bound
-  book is Slice 4.
-
-**Multiple worlds, one core**
-- Heroes III profile via the VCMI fork: native adventure-map and
-  legion battles streamed into the same record language.
-- PvZ Fusion profile via the Fusion bridge — available as a bridge
-  profile; details in its repository.
-
-## What's inside
-
-GestaTome is a workspace of independent repositories. Each owns its piece;
-
-| Part | Repository | What it does |
+| Repository | What it is | License |
 |---|---|---|
-| Product layer | [gestatome](https://github.com/keepverse/gestatome) | Session flow, LLM interaction, narration assembly, HUD/journal surfaces |
-| LLM frontend | [marinara-engine](https://github.com/keepverse/marinara-engine) | Deeply modified Marinara fork — chat, roleplay, agents, and Game Mode shell rebuilt around the Keepverse engine contract |
-| Deterministic engine | [gk-core](https://github.com/keepverse/gk-core) | Contracts, RPG core, data layer, server, and balance numbers |
-| Browser client | [gk-web](https://github.com/keepverse/gk-web) | Lawn view, character/item sheets, live HUD |
-| Content generation | [gk-forge](https://github.com/keepverse/gk-forge) | Generators and seedsmith; every shipped corpus is produced here |
-| Fusion bridge | [gk-fusion](https://github.com/keepverse/gk-fusion) | PvZ Fusion profile: injector, loader hosts, launcher |
-| VCMI bridge | [gk-vcmi](https://github.com/keepverse/gk-vcmi) · [vcmi](https://github.com/keepverse/vcmi) | Heroes III engine fork with a live StoryTeller layer for streamed art and input |
-| Game data | [gk-data](https://github.com/keepverse/gk-data) · [gk-content](https://github.com/keepverse/gk-content) | Project-generated corpus and authored content under the project's own contracts |
-| Art pipeline | [gk-assets](https://github.com/keepverse/gk-assets) | Blender-authored assets and VFX tooling |
-| Workspace root | [gk-workflow](https://github.com/keepverse/gk-workflow) | Keepverse shared docs and tooling |
+| [gestatome](https://github.com/keepverse/gestatome) | The product: sessions, narration and the book | AGPL-3.0 |
+| [gk-core](https://github.com/keepverse/gk-core) | The deterministic engine and server | AGPL-3.0 |
+| [gk-web](https://github.com/keepverse/gk-web) | The browser game client | AGPL-3.0 |
+| [gk-data](https://github.com/keepverse/gk-data) | Content packs | MIT |
+| [gk-content](https://github.com/keepverse/gk-content) | Original names and text | AGPL-3.0 |
+| [gk-assets](https://github.com/keepverse/gk-assets) | Art and effects sources | CC BY 4.0, code MIT |
+| [gk-forge](https://github.com/keepverse/gk-forge) | Content generators and validators | AGPL-3.0 |
+| [gk-tests](https://github.com/keepverse/gk-tests) | Tests that span repositories | AGPL-3.0 |
+| [marinara-engine](https://github.com/keepverse/marinara-engine) | The AI storyteller, a fork of [Marinara Engine](https://github.com/Pasta-Devs/Marinara-Engine) | AGPL-3.0 |
+| [vcmi](https://github.com/keepverse/vcmi) · [gk-vcmi](https://github.com/keepverse/gk-vcmi) | Optional Heroes III bridge, with a fork of [VCMI](https://github.com/vcmi/vcmi) | GPL-2.0 · AGPL-3.0 |
+| [gk-fusion](https://github.com/keepverse/gk-fusion) | Optional PvZ Fusion bridge | AGPL-3.0 |
+| [gk-workflow](https://github.com/keepverse/gk-workflow) | Shared documentation and tools for the `gk-*` repositories | AGPL-3.0 |
 
-## Product vision
+Why the line between engine and AI is drawn where it is:
+[architecture decisions](https://github.com/keepverse/gestatome/tree/main/docs/adr).
 
-AI roleplay today has a trust problem: the narrator can invent, forget,
-and quietly rewrite what happened — and there is no way to check. The
-numbers drift, the inventory disagrees with the story, and a finished
-session cannot be handed to anyone as a faithful record.
+## What we promise
 
-GestaTome's vision is a **simulation game you co-play with an LLM and
-keep as a book**: a world simulated by deterministic code, explored
-freely by you and the narrator together, where every deed is recorded
-and the finished session is bound into a tome assembled from receipts.
-Play is ephemeral by nature; the tome is not. A session you played last
-year should still read correctly today, and anyone holding the book
-should be able to trust that what it says is what happened — because
-the game, not the storyteller, decided what happened.
+- **Truth before theatre.** A story that says more than the engine did is
+  a bug.
+- **No lock-in.** No account and no hosted service. Your saves and books
+  stay on your machine.
+- **Clean by default.** We ship no explicit content.
 
-Three commitments follow from that vision, and they are not negotiable
-(aspirations may change; these do not):
+## License and trademarks
 
-- **Truth before theatre.** State is computed by the engine or it did
-  not happen. Narration that outruns the receipt is a bug, not flavor.
-- **Open and portable.** AGPL-3.0 components you can clone, run, and
-  modify piece by piece — no account, no hosted lock-in, no data held
-  hostage. Your saves and your books are yours.
-- **Clean by construction.** No bundled explicit content in any shipped
-  default, fixture, or example. Extensibility is generic and external
-  (user-installed mods through declared contract seams), so the public
-  tree stays publishable by design rather than by censorship after the
-  fact.
+Each repository carries its own `LICENSE`, and this one is AGPL-3.0-only.
 
-## Roadmap
-
-Delivery is by complete player loops (vertical slices), each proven on
-the default path with a real model run before the next slice opens —
-never by layer, never by fixture alone. Current state: **scaffold
-complete** (repositories, public forks, and workspace governance are in
-place); the slices below are the work ahead.
-
-1. **The seam** — your first turn that the narrator cannot fake:
-   intent → structured proposal → engine receipt → narration that
-   matches it; the next turn reads the first receipt.
-2. **A playable session** — create, play several turns, close, reopen:
-   identical state and story, no duplicated receipts, no double charges.
-3. **Read surfaces from receipts** — tome, HUD, and journal as
-   independent packages rendering only engine projections.
-4. **The bound book** — finish a session and export a coherent tome a
-   reader who never played can follow start to finish, refusals and
-   gaps included.
-5. **World bridge (optional per title)** — a world-map action outside
-   the chat writes back through a receipt and shows up in the next
-   narration and HUD turn.
-6. **Generic modding seams** — designed only after a playable session
-   works end to end: new verbs, entities, and rules as external
-   packages behind the same contract.
-
-## Get started
-
-GestaTome is in active development and the player loop is being built
-slice by slice (see Roadmap). The fastest way to follow along:
-
-- **Browse the code** — start at [gestatome](https://github.com/keepverse/gestatome),
-  then clone the pieces you want from the table above.
-- **Clone the full workspace** — [Developer setup](docs/setup.md) has the
-  exact commands and the branch to work on in every repository.
-- **Follow progress** — watch the repositories and read the slice-by-slice
-  roadmap above; each slice lands only when proven with a real run.
-
-## Documentation
-
-- [Setup & branch guide](docs/setup.md) — the operational standard.
-- [Architecture decisions](https://github.com/keepverse/gestatome/tree/main/docs/adr)
-  — why the engine/LLM boundary is drawn where it is.
-- [Working rules](AGENTS.md) — how contributors and agents work here.
-
-## License
-
-Each repository carries its own license (see its `LICENSE`); this
-coordinator is AGPL-3.0-only. Third-party components keep their original
-licenses and are recorded in their owning repository.
+GestaTome is a fan-made project. It is not affiliated with or endorsed by
+Ubisoft, Electronic Arts, PopCap, the VCMI team or the Marinara Engine
+team. *Heroes of Might and Magic* and *Plants vs. Zombies* are trademarks
+of their owners. We ship no files from those games: the optional bridges
+need your own legal copy.

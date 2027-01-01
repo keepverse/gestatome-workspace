@@ -32,8 +32,8 @@ Rules that follow from the shape:
 - None of our repositories uses submodules. The one exception is inherited:
   upstream VCMI has four, and the `vcmi` fork keeps them. No coordinator pin manifest, no bootstrap
   framework. Each repo resolves, builds, tests, and releases itself.
-- The coordinator root tracks only docs (README/AGENTS/.gitignore/
-  .gitattributes/LICENSE). Sibling source is never committed into it.
+- The coordinator root tracks only docs and the GitHub issue and pull
+  request templates. Sibling source is never committed into it.
 
 ## Before you start
 

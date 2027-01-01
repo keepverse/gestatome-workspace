@@ -1,0 +1,16 @@
+name: Idea or question
+description: Something you would like to play, build or understand
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is on your mind?
+      description: For an idea, say what the player could do that they cannot do now.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - label: Yes, with some guidance
