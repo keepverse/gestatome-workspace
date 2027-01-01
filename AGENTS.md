@@ -23,14 +23,23 @@ live here, not in any sibling: this file governs all of them.
   in `.gitignore` and must never be copied or committed here.
 - **Keep entropy down.** The project stays small; managing it is not the
   work.
-  - **Work lands on `main`.** Commit there directly. Open a branch only
-    when `main` would break meanwhile, one per task, and merge it and
-    delete it (local and remote) in that same task.
+  - **A feature gets one branch from `main`.** When it is finished, open
+    one pull request, merge it, and delete the branch, local and remote.
+    A small fix goes straight to `main`.
   - **A merged branch is deleted.** The only lasting branches are `main`,
     deliberate release branches, and `keepverse/dev` in the two forks.
   - **Effort goes into the product.** Fix a wrong document in place; do
-    not add plans, reports or second copies of a rule. Run the tests that
-    cover the change, not every suite.
+    not add plans, reports or second copies of a rule.
+- **Test light in the dev loop.** A full run can take 30 minutes and tells
+  you almost nothing about a small edit.
+  - **After an edit, run only the local tests that cover it.** One run
+    takes 0.1 to 60 seconds. If it would take longer, narrow the filter.
+    A change to text or comments needs no test.
+  - **Never run or wait for CI, guards or a whole suite for a small
+    edit.** There are no exceptions.
+  - **CI runs once per feature, on its pull request into `main`.** Open
+    the pull request when the feature is done, not to try things out.
+  - **The large guards run only when a large feature is released.**
 - **Each sibling owns its lifecycle.** History, branches, CI, tests,
   releases, and access rules live in that sibling repository.
 - **Explore, reason, plan, then act.** Read the owning repo's own guides
