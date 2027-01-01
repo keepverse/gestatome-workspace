@@ -1,0 +1,44 @@
+# GestaTome workspace manifest.
+#
+# This repository is only the coordinator for a multi-repository workspace.
+# It contains no product code. Every sibling below is an independent Git
+# repository with its own history, branches, remotes, workflows, and release
+# lifecycle. The outer repository pins reproducible revisions; it does not
+# own or mirror the sibling source trees.
+#
+# To materialize or verify this workspace:
+#   node scripts/bootstrap-workspace.mjs --dry-run
+#   node scripts/bootstrap-workspace.mjs
+#   node scripts/check-workspace.mjs
+
+version: 1
+name: gestatome-workspace
+
+repositories:
+  - id: gestatome
+    path: gestatome
+    remote: https://github.com/keepverse/gestatome.git
+    ref: 1a08948306bb9900afa1eb81343fe90bf80679b4
+    role: public-product-layer
+    visibility: public
+
+  - id: gk-core
+    path: gk-core
+    remote: https://github.com/keepverse/gk-core.git
+    ref: 575e2badff0b9878ee0d574cfc89fec396f4de99
+    role: deterministic-engine
+    visibility: public
+
+  - id: marinara-engine
+    path: marinara-engine
+    remote: https://github.com/keepverse/marinara-engine.git
+    ref: 552fc5cdd6556bff8addb4a79dfa208efd710fe6
+    role: llm-frontend-fork
+    visibility: private
+
+  - id: vcmi
+    path: vcmi
+    remote: https://github.com/keepverse/vcmi.git
+    ref: 4e340fc45811e1b6d4e92d47292c3586c4d64220
+    role: optional-world-bridge
+    visibility: public
