@@ -41,7 +41,8 @@ live here, not in any sibling: this file governs all of them.
 ## Decisions
 
 Product architecture decisions belong to the owning sibling repository.
-The operational workspace standard (layout, clone commands, work
-branches) lives in this coordinator's `README.md` — it is the single
-home for it. Durable architecture rationale is recorded as ADRs in
+The product-facing introduction lives in this coordinator's `README.md`;
+the operational workspace standard (layout, clone commands, work
+branches) lives in `docs/setup.md` — it is the single home for it.
+Durable architecture rationale is recorded as ADRs in
 `gestatome/docs/adr/` and linked, never restated here.
