@@ -12,7 +12,7 @@ receipts become a book of what you really did.
 
 *Gesta* is Latin for "deeds done". A *tome* is where they end up.
 
-> **Early development.** You can play tactical battles today. The
+> **Early development.** You can play the first game loop today. The
 > storyteller and the engine both run, and connecting them is the work
 > in progress. There is no packaged release yet.
 
@@ -32,7 +32,7 @@ receipts become a book of what you really did.
 
 | | State |
 |---|---|
-| **Legion battles** — deploy an army on a hex field and fight an enemy that plays its own turns, with seven unit types from spearmen to seraphs | Playable in the browser |
+| **The next contract** — invent a hero with no class, take a contract, fight on a small hex field that burns, freezes and breaks, pick your loot, grow your tree, and go back to a harder fight | Playable in the browser |
 | **Creatures, items, passive trees, world map** — the larger RPG systems | Working in the engine with the `sunpetal` pack; screens are still changing |
 | **AI storyteller** — characters, lorebooks, agents and scenes | Runs on its own; bring your own model |
 | **The storyteller playing by the engine's rules** | Next milestone |
@@ -43,19 +43,19 @@ receipts become a book of what you really did.
 The milestones, each with its own test for "done", are in
 [vertical slices](https://github.com/keepverse/gestatome/blob/main/docs/vertical-slices.md).
 
-## Play a battle now
+## Play it now
 
 You need Git, Node.js 22 or newer and the .NET 8 SDK. In bash or zsh:
 
 ```bash
 git clone https://github.com/keepverse/gk-workflow.git && cd gk-workflow
-for r in core web data content; do git clone https://github.com/keepverse/gk-$r.git; done
-(cd gk-web/web/fusion-rpg-web && npm ci && npm run build)
-cd gk-core && dotnet run --project src/FusionRpg.Server
+for r in core web data; do git clone https://github.com/keepverse/gk-$r.git; done
+(cd gk-web/web/keepverse-game && npm ci && npm run build)
+cd gk-core && dotnet run --project src/Keepverse.Server
 ```
 
-Open <http://127.0.0.1:5088/legion.html>, place your army and start the
-battle. For the storyteller and the whole workspace, follow the
+Open <http://127.0.0.1:5090>. Your hero is saved after every move, so you
+can close the page whenever you like. For the storyteller and the whole workspace, follow the
 [setup guide](docs/setup.md).
 
 ## Help build it
@@ -63,11 +63,11 @@ battle. For the storyteller and the whole workspace, follow the
 The project is young, so a small contribution shows. You do not need to
 know the whole codebase:
 
-- **Artists:** units, characters and backgrounds are placeholders now.
+- **Artists:** every figure is a paper cut-out drawn in code. New ones are welcome.
 - **Writers and designers:** a content pack is JSON with a manifest. You
   can add a world without writing engine code.
-- **Developers:** C# for the engine, TypeScript and React for the clients.
-- **Players:** play a battle and tell us what was confusing.
+- **Developers:** C# for the engine, TypeScript for the clients.
+- **Players:** win three contracts and tell us what was confusing.
 
 Start with the [contributing guide](CONTRIBUTING.md), or
 [open an issue](https://github.com/keepverse/gestatome-workspace/issues/new/choose)

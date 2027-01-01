@@ -156,7 +156,19 @@ workspace never pins a second answer.
 Each sibling's own guide has the details. These are the shortest commands
 that prove a fresh clone works; run each block from the workspace root.
 
-**Engine server** — answers on `http://127.0.0.1:5088/health`:
+**The game** — build the client first, then the server that carries it.
+Play on `http://127.0.0.1:5090`:
+
+```powershell
+cd gk-workflow/gk-web/web/keepverse-game
+npm ci
+npm run build
+cd ../../../gk-core
+dotnet run --project src/Keepverse.Server
+```
+
+**Older engine server** — the larger RPG systems; answers on
+`http://127.0.0.1:5088/health`:
 
 ```powershell
 cd gk-workflow/gk-core
@@ -164,7 +176,7 @@ dotnet build FusionRpg.slnx
 dotnet run --project src/FusionRpg.Server
 ```
 
-**Browser client** — the npm package is two folders down. The build is
+**Older browser client** — the npm package is two folders down. The build is
 written into the server's `wwwroot`, so build it, then open the server's
 address:
 
@@ -187,8 +199,8 @@ pnpm start
 
 ### Choosing content packs
 
-The server and the browser client read a list of content packs from
-`gk-data/packs`. The default list is `fantasy` alone. Set
+The game plays the `fantasy` pack. The older server and its client read a
+list of content packs from `gk-data/packs`. The default list is `fantasy` alone. Set
 `KEEPVERSE_PACKS` to load others, in order, for both the client build and
 the server:
 
@@ -196,8 +208,8 @@ the server:
 $env:KEEPVERSE_PACKS = "fantasy,sunpetal"     # bash: export KEEPVERSE_PACKS=fantasy,sunpetal
 ```
 
-`fantasy` covers the legion battle only, so the server log lists the other
-features as `OFF`. That is expected. The rules for combining packs live in
+`fantasy` holds the new game's content only, so the older server's log lists
+its features as `OFF`. That is expected. The rules for combining packs live in
 `gk-workflow/gk-data/README.md`.
 
 ## Daily operations
