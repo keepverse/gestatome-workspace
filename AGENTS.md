@@ -1,6 +1,6 @@
 # Working in the GestaTome workspace coordinator
 
-This repository is the thin coordinator (`gestatome-workflow`), modeled on
+This repository is the thin coordinator (`gestatome-workspace`), modeled on
 the Keepverse root: it holds coordination documentation only. Every
 sibling below is an independent Git repository. Workspace-wide rules
 live here, not in any sibling: this file governs all of them.

@@ -135,8 +135,9 @@ workspace never pins a second answer.
   the predecessor of `keepverse/dev` (same tip today). Delete it from
   the remote in the same change that next advances `keepverse/dev`, so
   only one work branch remains.
-- **Verify the product repo:** `node scripts/check-submodules.mjs` and
-  `node scripts/check-locales.mjs` inside `gestatome/` (both also run in CI).
+- **Verify the product repo:** `node scripts/check-submodules.mjs`,
+  `node scripts/check-locales.mjs`, and `node scripts/check-portability.mjs`
+  inside `gestatome/` (all three also run in CI).
 - **Before concluding a task:** say what you ran, what you did not run,
   and which siblings you touched. A claim without that line is unfinished.
 
