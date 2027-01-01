@@ -111,7 +111,7 @@ sibling owns its history, CI, and releases.
 | `gk-web`, `gk-forge`, `gk-fusion`, `gk-assets`, `gk-tests`, `gk-vcmi` | their `main` | — | Each owns its CI and releases. |
 | `gk-data`, `gk-content` | their `main` | — | Content. Rules live in those repos. |
 | `marinara-engine` | **`keepverse/dev`** | `main` | `main` = clean upstream v2.5.4 release line. Promote `keepverse/dev` → `main` deliberately; absorb upstream into `keepverse/dev` via the `upstream` remote. |
-| `vcmi` | **`keepverse/dev`** | upstream branches | Full upstream fork (default `develop`). StoryTeller layer lives on `keepverse/dev`; `story-teller-direct-load` is its predecessor tip. |
+| `vcmi` | **`keepverse/dev`** | upstream branches | Full upstream fork (default `develop`). StoryTeller layer lives on `keepverse/dev`. |
 
 If you are unsure which branch a repo wants, stop and check that repo's own
 `AGENTS.md`/README before editing. Fork rule: code in fork-owned files,
@@ -225,10 +225,6 @@ features as `OFF`. That is expected. The rules for combining packs live in
   commit message, and keep `refs/upstream/*` fetched on the fork remote
   as the durable anchor. `main` stays at the last promoted milestone;
   never guess the milestone from prose.
-- **Retire predecessor branches (VCMI):** `story-teller-direct-load` is
-  the predecessor of `keepverse/dev` (same tip today). Delete it from
-  the remote in the same change that next advances `keepverse/dev`, so
-  only one work branch remains.
 - **Verify the product repo:** `node scripts/check-submodules.mjs`,
   `node scripts/check-locales.mjs`, and `node scripts/check-portability.mjs`
   inside `gestatome/` (all three also run in CI).

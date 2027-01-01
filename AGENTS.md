@@ -21,6 +21,16 @@ live here, not in any sibling: this file governs all of them.
   alone.
 - **No sibling source in this repository.** Sibling directories are named
   in `.gitignore` and must never be copied or committed here.
+- **Keep entropy down.** The project stays small; managing it is not the
+  work.
+  - **Work lands on `main`.** Commit there directly. Open a branch only
+    when `main` would break meanwhile, one per task, and merge it and
+    delete it (local and remote) in that same task.
+  - **A merged branch is deleted.** The only lasting branches are `main`,
+    deliberate release branches, and `keepverse/dev` in the two forks.
+  - **Effort goes into the product.** Fix a wrong document in place; do
+    not add plans, reports or second copies of a rule. Run the tests that
+    cover the change, not every suite.
 - **Each sibling owns its lifecycle.** History, branches, CI, tests,
   releases, and access rules live in that sibling repository.
 - **Explore, reason, plan, then act.** Read the owning repo's own guides
