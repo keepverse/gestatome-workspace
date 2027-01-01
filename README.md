@@ -64,6 +64,60 @@ GestaTome is a workspace of independent repositories. Each owns its piece;
   own upstream license where it builds on one). Clone any piece on its
   own; compose the workspace when you want the whole system.
 
+## Product vision
+
+AI roleplay today has a trust problem: the narrator can invent, forget,
+and quietly rewrite what happened — and there is no way to check. The
+numbers drift, the inventory disagrees with the story, and a finished
+session cannot be handed to anyone as a faithful record.
+
+GestaTome's vision is to make the played story **provable**: a world
+simulated by deterministic code, narrated by a language model that can
+only tell the story of what the engine did, and bound at the end into a
+book assembled from receipts. Play is ephemeral by nature; the tome is
+not. A session you played last year should still read correctly today,
+and anyone holding the book should be able to trust that what it says
+is what happened.
+
+Three commitments follow from that vision, and they are not negotiable
+(aspirations may change; these do not):
+
+- **Truth before theatre.** State is computed by the engine or it did
+  not happen. Narration that outruns the receipt is a bug, not flavor.
+- **Open and portable.** AGPL-3.0 components you can clone, run, and
+  modify piece by piece — no account, no hosted lock-in, no data held
+  hostage. Your saves and your books are yours.
+- **Clean by construction.** No bundled explicit content in any shipped
+  default, fixture, or example. Extensibility is generic and external
+  (user-installed mods through declared contract seams), so the public
+  tree stays publishable by design rather than by censorship after the
+  fact.
+
+## Roadmap
+
+Delivery is by complete player loops (vertical slices), each proven on
+the default path with a real model run before the next slice opens —
+never by layer, never by fixture alone. Current state: **scaffold
+complete** (repositories, public forks, and workspace governance are in
+place); the slices below are the work ahead.
+
+1. **The seam** — one turn end to end: intent → structured proposal →
+   engine receipt → narration that matches it; a second turn reads the
+   first receipt. Proves the engine/LLM boundary actually holds.
+2. **A playable session** — create, play several turns, close, reopen:
+   identical state and story, no duplicated receipts, no double charges.
+3. **Read surfaces from receipts** — tome, HUD, and journal as
+   independent packages rendering only engine projections.
+4. **The bound book** — finish a session and export a coherent tome a
+   reader who never played can follow start to finish, refusals and
+   gaps included.
+5. **World bridge (optional per title)** — a world-map action outside
+   the chat writes back through a receipt and shows up in the next
+   narration and HUD turn.
+6. **Generic modding seams** — designed only after a playable session
+   works end to end: new verbs, entities, and rules as external
+   packages behind the same contract.
+
 ## Get started
 
 New here? Start with the product layer, then clone what you need:
