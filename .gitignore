@@ -6,7 +6,7 @@
 # those repos live inside keepverse/. Only the four top-level sibling
 # checkouts below belong to this coordinator's ignore list.
 /gestatome/
-/keepverse/
+/gk-workflow/
 /marinara-engine/
 /vcmi/
 

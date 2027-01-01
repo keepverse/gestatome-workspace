@@ -11,7 +11,8 @@ independent Git repository.
   Each sibling resolves its own dependencies and releases.
 - **Keepverse is a nested workspace, not a sibling.** `gk-workflow` is
   itself the coordinator root; the nine `gk-*` repositories live inside
-  `keepverse/`, exactly as in the real Keepverse tree. Never flatten them
+  `gk-workflow/`, exactly as in the real Keepverse tree. The directory
+  keeps the repository's own name so a plain clone needs no rename. Never flatten them
   to this coordinator's root, and never represent Keepverse by `gk-core`
   alone.
 - **No sibling source in this repository.** Sibling directories are named

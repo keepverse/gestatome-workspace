@@ -6,14 +6,16 @@ Git repository ignored here.
 
 The layout mirrors the real Keepverse tree: `gk-workflow` is itself a
 workspace coordinator, so the nine `gk-*` repositories live **inside**
-`keepverse/`, not beside it.
+`gk-workflow/`, not beside it. The directory is named after the repository
+itself (not `keepverse/`) so a plain `git clone` lands in the right place
+with no rename step.
 
 ## Layout
 
 ```text
 gestatome-workspace/            (this coordinator repo)
   gestatome/                    keepverse/gestatome — public product layer
-  keepverse/                    keepverse/gk-workflow — Keepverse coordinator
+  gk-workflow/                  keepverse/gk-workflow — Keepverse coordinator
     gk-core/                    keepverse/gk-core — deterministic engine
     gk-web/                     keepverse/gk-web — browser client
     gk-forge/                   keepverse/gk-forge — generators and seedsmith
@@ -27,26 +29,26 @@ gestatome-workspace/            (this coordinator repo)
   vcmi/                         keepverse/vcmi — optional world bridge
 ```
 
-Keepverse is the whole nested set under `keepverse/`. `gk-core` is only the
+Keepverse is the whole nested set under `gk-workflow/`. `gk-core` is only the
 engine repository inside it and must never stand in for all of Keepverse.
 
 ## Setup
 
 Clone the top-level siblings beside this coordinator, then clone the
-Keepverse repositories **inside** `keepverse/`:
+Keepverse repositories **inside** `gk-workflow/`:
 
 ```powershell
 git clone https://github.com/keepverse/gestatome.git gestatome
-git clone https://github.com/keepverse/gk-workflow.git keepverse
-git clone https://github.com/keepverse/gk-core.git keepverse/gk-core
-git clone https://github.com/keepverse/gk-web.git keepverse/gk-web
-git clone https://github.com/keepverse/gk-forge.git keepverse/gk-forge
-git clone https://github.com/keepverse/gk-fusion.git keepverse/gk-fusion
-git clone https://github.com/keepverse/gk-data.git keepverse/gk-data
-git clone https://github.com/keepverse/gk-content.git keepverse/gk-content
-git clone https://github.com/keepverse/gk-assets.git keepverse/gk-assets
-git clone https://github.com/keepverse/gk-tests.git keepverse/gk-tests
-git clone https://github.com/keepverse/gk-vcmi.git keepverse/gk-vcmi
+git clone https://github.com/keepverse/gk-workflow.git gk-workflow
+git clone https://github.com/keepverse/gk-core.git gk-workflow/gk-core
+git clone https://github.com/keepverse/gk-web.git gk-workflow/gk-web
+git clone https://github.com/keepverse/gk-forge.git gk-workflow/gk-forge
+git clone https://github.com/keepverse/gk-fusion.git gk-workflow/gk-fusion
+git clone https://github.com/keepverse/gk-data.git gk-workflow/gk-data
+git clone https://github.com/keepverse/gk-content.git gk-workflow/gk-content
+git clone https://github.com/keepverse/gk-assets.git gk-workflow/gk-assets
+git clone https://github.com/keepverse/gk-tests.git gk-workflow/gk-tests
+git clone https://github.com/keepverse/gk-vcmi.git gk-workflow/gk-vcmi
 git clone https://github.com/keepverse/marinara-engine.git marinara-engine
 git clone https://github.com/keepverse/vcmi.git vcmi
 ```
