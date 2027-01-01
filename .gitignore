@@ -1,0 +1,30 @@
+# Independent sibling repositories are materialized workspaces, not source
+# owned by this coordinator repository.
+/gestatome/
+/gk-core/
+/marinara-engine/
+/vcmi/
+
+# Local tooling and secrets
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+credentials.*
+node_modules/
+dist/
+build/
+out/
+target/
+.cache/
+tmp/
+temp/
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
