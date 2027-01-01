@@ -25,8 +25,8 @@ gestatome-workspace/            (this coordinator repo)
     gk-assets/                  keepverse/gk-assets — art pipeline
     gk-tests/                   keepverse/gk-tests — cross-repo suites
     gk-vcmi/                    keepverse/gk-vcmi — Keepverse VCMI bridge
-  marinara-engine/              keepverse/marinara-engine — clean LLM fork (private)
-  vcmi/                         keepverse/vcmi — optional world bridge (branch story-teller-direct-load)
+  marinara-engine/              keepverse/marinara-engine — clean LLM fork (public once the cleared tree is published)
+  vcmi/                         keepverse/vcmi — optional world bridge, public fork (branch story-teller-direct-load)
 ```
 
 Keepverse is the whole nested set under `gk-workflow/`. `gk-core` is only the
@@ -55,9 +55,11 @@ git clone https://github.com/keepverse/marinara-engine.git marinara-engine
 git clone -b story-teller-direct-load https://github.com/keepverse/vcmi.git vcmi
 ```
 
-Private siblings (`gk-data`, `gk-content`, `marinara-engine`) require the
-credentials normally used for those repositories and fail by name without
-them. There is no workspace-wide pin manifest and no coordinator bootstrap
-script: each sibling owns its history, CI, and releases.
+Private siblings (`gk-data`, `gk-content`) require the credentials normally
+used for those repositories and fail by name without them.
+`marinara-engine` is currently private only until its cleared, NSFW-free
+fork tree is published; it is intended to be public. There is no
+workspace-wide pin manifest and no coordinator bootstrap script: each
+sibling owns its history, CI, and releases.
 
 See `AGENTS.md` for the operating rules.
