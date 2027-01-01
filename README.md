@@ -88,21 +88,53 @@ If you are unsure which branch a repo wants, stop and check that repo's own
 thin marked hooks in upstream files, merge upstream early while deltas
 are small.
 
+## Verify your setup
+
+There is no coordinator bootstrap or check script by design. Setup is
+done when all of the following hold, checked against each sibling's own
+`origin` (never against another local checkout on this machine):
+
+```powershell
+git -C gestatome branch --show-current                       # main
+git -C marinara-engine branch --show-current                 # keepverse/dev
+git -C vcmi branch --show-current                            # keepverse/dev
+git -C gk-workflow/gk-core fetch origin; git -C gk-workflow/gk-core rev-parse HEAD origin/main
+git ls-files                                                  # only the 4 coordinator docs
+```
+
+If a sibling is behind its `origin`, fast-forward it in that sibling
+(`git -C <sibling> pull --ff-only`) or resolve the conflict there — the
+workspace never pins a second answer.
+
 ## Daily operations
 
 - **Status across siblings:** `git -C <sibling> status` per repo you
   touched. Commit in the owning repo first; never stage sibling source
   into a coordinator or parent.
+- **Engine contract:** `gk-workflow/gk-core/src/FusionRpg.Contracts` is
+  where the deterministic engine's contract lives. Read it before
+  designing any surface that calls the engine.
 - **Update a sibling:** `git -C <sibling> pull` in that sibling only.
   There is no workspace-wide pin to bump.
 - **Absorb upstream (forks):** your working clone always comes from our
-  fork (`origin` = `keepverse/...`). The `upstream` remote added during
-  Setup is fetch-only, for absorbing the original project's changes:
-  fetch it (`git -C <fork> fetch upstream`), merge `upstream/main`
-  (Marinara) or `upstream/develop` (VCMI) into `keepverse/dev`, resolve
-  conflicts only at the hook layer, run that repo's build + regression
-  suite, then promote: Marinara `keepverse/dev` → `main` by reviewed
-  merge; VCMI work stays on `keepverse/dev`.
+  fork (`origin` = `keepverse/...`); correctness is judged against that
+  origin, never against another local tree. The `upstream` remote added
+  during Setup is fetch-only, for absorbing the original project's
+  changes: fetch it (`git -C <fork> fetch upstream`), merge
+  `upstream/main` (Marinara) or `upstream/develop` (VCMI) into
+  `keepverse/dev`, resolve conflicts only at the hook layer, run that
+  repo's build + regression suite, then promote: Marinara
+  `keepverse/dev` → `main` by reviewed merge; VCMI work stays on
+  `keepverse/dev`.
+- **Milestone pinning (Marinara):** when absorbing, record the upstream
+  milestone being absorbed (`vX.Y.Z` tag or full SHA) in the absorb
+  commit message, and keep `refs/upstream/*` fetched on the fork remote
+  as the durable anchor. `main` stays at the last promoted milestone;
+  never guess the milestone from prose.
+- **Retire predecessor branches (VCMI):** `story-teller-direct-load` is
+  the predecessor of `keepverse/dev` (same tip today). Delete it from
+  the remote in the same change that next advances `keepverse/dev`, so
+  only one work branch remains.
 - **Verify the product repo:** `node scripts/check-submodules.mjs` and
   `node scripts/check-locales.mjs` inside `gestatome/` (both also run in CI).
 - **Before concluding a task:** say what you ran, what you did not run,

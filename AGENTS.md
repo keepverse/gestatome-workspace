@@ -9,6 +9,9 @@ independent Git repository.
 - **No submodules and no workspace pin manifest.** Do not add siblings as
   submodules, and do not invent a coordinator-owned pin/bootstrap system.
   Each sibling resolves its own dependencies and releases.
+- **No coordinator CI, by design.** This repo is docs only; correctness is
+  checked by the product repo's guards and by reviewers following the
+  README. Do not add a workflow here to fake workspace coverage.
 - **Keepverse is a nested workspace, not a sibling.** `gk-workflow` is
   itself the coordinator root; the nine `gk-*` repositories live inside
   `gk-workflow/`, exactly as in the real Keepverse tree. The directory
