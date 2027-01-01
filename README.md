@@ -38,7 +38,7 @@ GestaTome is a workspace of independent repositories. Each owns its piece;
 | Part | Repository | What it does |
 |---|---|---|
 | Product layer | [gestatome](https://github.com/keepverse/gestatome) | Session flow, LLM interaction, narration assembly, HUD/journal surfaces |
-| LLM frontend | [marinara-engine](https://github.com/keepverse/marinara-engine) | Clean Marinara fork — chat, roleplay, agents, and game shell with only thin LLM seams added |
+| LLM frontend | [marinara-engine](https://github.com/keepverse/marinara-engine) | Deeply modified Marinara fork — chat, roleplay, agents, and Game Mode shell rebuilt around the Keepverse engine contract |
 | Deterministic engine | [gk-core](https://github.com/keepverse/gk-core) | Contracts, RPG core, data layer, server, and balance numbers |
 | Browser client | [gk-web](https://github.com/keepverse/gk-web) | Lawn view, character/item sheets, live HUD |
 | Content generation | [gk-forge](https://github.com/keepverse/gk-forge) | Generators and seedsmith; every shipped corpus is produced here |
