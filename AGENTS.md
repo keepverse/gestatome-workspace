@@ -1,8 +1,9 @@
 # Working in the GestaTome workspace coordinator
 
-This repository is a thin coordinator, modeled on the Keepverse root: it
-holds coordination documentation only. Every sibling below is an
-independent Git repository.
+This repository is the thin coordinator (`gestatome-workflow`), modeled on
+the Keepverse root: it holds coordination documentation only. Every
+sibling below is an independent Git repository. Workspace-wide rules
+live here, not in any sibling: this file governs all of them.
 
 ## Hard rules
 
@@ -27,6 +28,15 @@ independent Git repository.
   model from a single folder.
 - **Docs and code tokens are English.** No secrets, local paths, saves,
   credentials, or private prompts in this repository.
+- **Commit + push in every touched repo when a task is done.** This
+  workspace has many repos; editing one sibling and leaving it unpushed
+  is unfinished work. Every repo the task touched must end clean
+  (`git status` clean for owned files) **and pushed** to its own remote;
+  verify with `git ls-remote` that remote HEAD matches the local commit.
+  Push failure in any touched repo → report the commit and the error,
+  never "done". Exempt only on explicit instruction or genuine block.
+  Fresh-clone sufficiency applies per repo: no sibling may depend on
+  unpushed local state in another sibling.
 
 ## Decisions
 
