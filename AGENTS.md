@@ -28,5 +28,7 @@ independent Git repository.
 ## Decisions
 
 Product architecture decisions belong to the owning sibling repository.
-Workspace-layout decisions are recorded as ADRs in
-`gestatome/docs/adr/`; this coordinator does not duplicate them.
+The operational workspace standard (layout, clone commands, work
+branches) lives in this coordinator's `README.md` — it is the single
+home for it. Durable architecture rationale is recorded as ADRs in
+`gestatome/docs/adr/` and linked, never restated here.

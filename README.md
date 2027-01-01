@@ -51,9 +51,17 @@ git clone https://github.com/keepverse/gk-content.git gk-workflow/gk-content
 git clone https://github.com/keepverse/gk-assets.git gk-workflow/gk-assets
 git clone https://github.com/keepverse/gk-tests.git gk-workflow/gk-tests
 git clone https://github.com/keepverse/gk-vcmi.git gk-workflow/gk-vcmi
-git clone https://github.com/keepverse/marinara-engine.git marinara-engine
-git clone -b story-teller-direct-load https://github.com/keepverse/vcmi.git vcmi
+git clone -b keepverse/dev https://github.com/keepverse/marinara-engine.git marinara-engine
+git clone -b keepverse/dev https://github.com/keepverse/vcmi.git vcmi
+git -C marinara-engine remote add upstream https://github.com/Pasta-Devs/Marinara-Engine.git
+git -C vcmi remote add upstream https://github.com/vcmi/vcmi.git
 ```
+
+A plain clone lands on each fork's default branch (`main` for Marinara,
+`develop` for VCMI) — the `-b keepverse/dev` flags above are what put you
+on the work branches the table below mandates. The `upstream` remotes are
+likewise created here because the absorb procedure below needs them;
+a clone only ever creates `origin`.
 
 Private siblings (`gk-data`, `gk-content`) require the credentials normally
 used for those repositories and fail by name without them. There is no
@@ -66,7 +74,7 @@ sibling owns its history, CI, and releases.
 |---|---|---|---|
 | `gestatome` | `main` | — | Product layer. Small, docs-first repo; its CI guards run there. |
 | `gk-workflow` | `main` | — | Keepverse coordinator root (docs/tooling only). |
-| `gk-core` | its active dev branch (`main` today) | — | Engine. Its own `AGENTS.md` is binding. |
+| `gk-core` | `main` | — | Engine. Its own `AGENTS.md` is binding. There is no separate dev branch; do not invent one. |
 | `gk-web`, `gk-forge`, `gk-fusion`, `gk-assets`, `gk-tests`, `gk-vcmi` | their `main` | — | Each owns its CI and releases. |
 | `gk-data`, `gk-content` | their `main` | — | Private content. Rules live in those repos. |
 | `marinara-engine` | **`keepverse/dev`** | `main` | `main` = clean upstream v2.5.4 release line. Promote `keepverse/dev` → `main` deliberately; absorb upstream into `keepverse/dev` via the `upstream` remote. |
@@ -84,9 +92,14 @@ are small.
   into a coordinator or parent.
 - **Update a sibling:** `git -C <sibling> pull` in that sibling only.
   There is no workspace-wide pin to bump.
-- **Absorb upstream (forks):** fetch from the `upstream` remote into
-  `keepverse/dev`, resolve at the hook layer, run that repo's build +
-  regression suite, then promote to its release branch.
+- **Absorb upstream (forks):** with the `upstream` remote added during
+  Setup, fetch it (`git -C <fork> fetch upstream`), merge `upstream/main`
+  (Marinara; its current line is past the pinned v2.5.4) or
+  `upstream/develop` (VCMI) into `keepverse/dev`, resolve conflicts only
+  at the hook layer, run that repo's build + regression suite, then
+  promote: Marinara `keepverse/dev` → `main` by reviewed merge;
+  VCMI work stays on `keepverse/dev` (its predecessor
+  `story-teller-direct-load` is retired once `keepverse/dev` advances).
 - **Verify the product repo:** `node scripts/check-submodules.mjs` and
   `node scripts/check-locales.mjs` inside `gestatome/` (both also run in CI).
 - **Before concluding a task:** say what you ran, what you did not run,
