@@ -6,8 +6,12 @@ docs. Sibling repositories remain independent Git repositories.
 
 ## Hard rules
 
-- **No submodules.** Do not add `gk-core`, `marinara-engine`, `vcmi`, or
-  `gestatome` as submodules of this coordinator.
+- **No submodules.** Do not add Keepverse siblings, `marinara-engine`,
+  `vcmi`, or `gestatome` as submodules of this coordinator.
+- **Keepverse is the whole sibling set.** Never represent Keepverse by
+  `gk-core` alone; the workspace includes `gk-workflow`, `gk-web`,
+  `gk-forge`, `gk-fusion`, `gk-data`, `gk-content`, `gk-assets`,
+  `gk-tests`, and `gk-vcmi` beside `gk-core`.
 - **No sibling source in git.** Sibling directories are ignored here. Never
   `git add` a sibling tree or copy its code into the coordinator.
 - **Manifest is the reproducibility contract.** `workspace.yaml` records

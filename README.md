@@ -9,9 +9,22 @@ branches, workflows, and releases:
 | Path | Repository | Role |
 |---|---|---|
 | `gestatome/` | `keepverse/gestatome` | Public product layer |
+| `keepverse/` | `keepverse/gk-workflow` | Keepverse workspace coordinator |
 | `gk-core/` | `keepverse/gk-core` | Deterministic engine |
+| `gk-web/` | `keepverse/gk-web` | Keepverse browser client |
+| `gk-forge/` | `keepverse/gk-forge` | Keepverse content generators and seedsmith |
+| `gk-fusion/` | `keepverse/gk-fusion` | Optional Keepverse bridge |
+| `gk-data/` | `keepverse/gk-data` | Private Keepverse content pack |
+| `gk-content/` | `keepverse/gk-content` | Private Keepverse content |
+| `gk-assets/` | `keepverse/gk-assets` | Keepverse art pipeline |
+| `gk-tests/` | `keepverse/gk-tests` | Cross-repository Keepverse suites |
+| `gk-vcmi/` | `keepverse/gk-vcmi` | Keepverse VCMI bridge |
 | `marinara-engine/` | `keepverse/marinara-engine` | Clean LLM frontend fork |
 | `vcmi/` | `keepverse/vcmi` | Optional world-map bridge |
+
+Keepverse is the full sibling set above. `gk-core` is only the deterministic
+engine repository inside that workspace; it must never be used as shorthand
+for all of Keepverse.
 
 `workspace.yaml` is the reproducible manifest. It records every sibling's
 remote, relative path, role, and exact commit. The sibling directories are

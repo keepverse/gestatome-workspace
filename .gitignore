@@ -1,7 +1,17 @@
 # Independent sibling repositories are materialized workspaces, not source
-# owned by this coordinator repository.
+# owned by this coordinator repository. Keepverse is the whole sibling set,
+# never gk-core alone.
 /gestatome/
+/keepverse/
 /gk-core/
+/gk-web/
+/gk-forge/
+/gk-fusion/
+/gk-data/
+/gk-content/
+/gk-assets/
+/gk-tests/
+/gk-vcmi/
 /marinara-engine/
 /vcmi/
 
