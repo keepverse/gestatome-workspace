@@ -96,52 +96,49 @@ What you can actually do in the game, system by system. Items marked
 everything else is implemented in the repositories linked here.
 
 **World & simulation**
-- A persistent simulated world that remembers: location, time, weather,
-  map state, and events survive save/close/reopen (`gk-core` World,
-  WorldSim, Time, Saves, Checkpoint). **[roadmap]** the full
-  close-and-reopen loop is Slice 2.
-- Deterministic receipts: every accepted or refused action is recorded
-  by the engine; refused actions change nothing and are narrated as
-  refusals. **[roadmap]** proven end to end in Slice 1.
-- World maps and sectors you move through turn by turn, with a bridge
-  to natives maps (VCMI fork) speaking the same receipt language.
+- A persistent simulated world that remembers: where you are, what time
+  it is, and what has happened survive save/close/reopen. **[roadmap]**
+  the full close-and-reopen loop is Slice 2.
+- Every action you take — accepted or refused — is recorded by the
+  engine; refused actions change nothing and are told as refusals.
+  **[roadmap]** proven end to end in Slice 1.
+- World maps and regions you move through turn by turn, with a bridge
+  to native maps (VCMI fork) speaking the same record language.
   **[roadmap]** Slice 5.
 
 **Characters & progression**
-- Character sheets with 12 absolute attributes, derived stats, status
-  effects, auras, and traits — visible in the browser HUD and actor
-  sheet (`gk-web` lawn view, actor/aptitude sheets, live HUD).
+- Character sheets you can read at a glance: core attributes, derived
+  stats, status effects, auras, and traits — in the browser HUD.
 - Experience, levels, achievements, build presets, and a passive-tree
-  progression system (`gk-core` Progression, Achievements, PassiveTree).
+  progression system you shape to your playstyle.
 - Cultivation as the first growth track on the Keepverse profile.
 
 **Combat & encounters**
-- Turn-based party combat on a grid (`gk-core` Battle/Combat, 140+
-  domain files): targeting, damage resolution, status effects,
-  reactions, and loot — all computed by the engine, narrated after the
-  fact.
+- Turn-based party combat on a grid: targeting, damage, status
+  effects, reactions, and loot — all computed by the engine, narrated
+  after the fact.
 - Commanders and parties: recruit companions, assign roles, and watch
   them act by the same rules as you.
-- Dungeons, expeditions, and seeded encounters (Delve, Dungeon,
-  Expeditions) with loot/trade economies attached.
+- Dungeons, expeditions, and seeded encounters with loot and trade
+  economies attached.
 
 **Items, trade & economy**
-- Deep item system: affixes, rarities, uniques, gems, containers,
-  crafting-adjacent hooks, and a shop/trade economy with prices the
-  engine computes — never the narrator (`gk-core` Items, Trade).
-- Companion inventory (bag) and trade surfaces in the browser client.
+- A deep item system: affixes, rarities, uniques, gems, and containers,
+  with a shop/trade economy whose prices the engine computes — never
+  the narrator.
+- Your companions' bags and trade surfaces, right in the client.
 
 **Storytelling layer**
-- A full roleplay frontend (`marinara-engine`): persistent characters
-  and personas, lorebooks, an AI agent system, scene imagery, prompt
-  engineering, and exportable session data.
-- Narration bound to receipts: the story you read is assembled from
+- A full roleplay frontend: persistent characters and personas,
+  lorebooks, an AI agent system, scene imagery, and exportable session
+  data.
+- Narration bound to the record: the story you read is assembled from
   what the engine did, turn by turn. **[roadmap]** the exported bound
   book is Slice 4.
 
 **Multiple worlds, one core**
 - Heroes III profile via the VCMI fork: native adventure-map and
-  legion battles streamed into the same receipt language.
+  legion battles streamed into the same record language.
 - PvZ Fusion profile via the Fusion bridge — available as a bridge
   profile; details in its repository.
 
@@ -228,15 +225,6 @@ slice by slice (see Roadmap). The fastest way to follow along:
   exact commands and the branch to work on in every repository.
 - **Follow progress** — watch the repositories and read the slice-by-slice
   roadmap above; each slice lands only when proven with a real run.
-
-New here? Start with the product layer, then clone what you need:
-
-1. [gestatome](https://github.com/keepverse/gestatome) — what the system
-   is, how a session works, and current status.
-2. [Developer setup](docs/setup.md) — clone the full workspace, pick the
-   right branch in every repository, and verify your setup.
-3. [Contributing & rules](docs/) — architecture decisions, working rules,
-   and lessons learned the expensive way.
 
 ## Documentation
 
