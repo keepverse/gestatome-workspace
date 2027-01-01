@@ -9,10 +9,11 @@ independent Git repository.
 - **No submodules and no workspace pin manifest.** Do not add siblings as
   submodules, and do not invent a coordinator-owned pin/bootstrap system.
   Each sibling resolves its own dependencies and releases.
-- **Keepverse is the whole sibling set.** Never represent Keepverse by
-  `gk-core` alone; it includes `gk-workflow`, `gk-web`, `gk-forge`,
-  `gk-fusion`, `gk-data`, `gk-content`, `gk-assets`, `gk-tests`, and
-  `gk-vcmi` beside `gk-core`.
+- **Keepverse is a nested workspace, not a sibling.** `gk-workflow` is
+  itself the coordinator root; the nine `gk-*` repositories live inside
+  `keepverse/`, exactly as in the real Keepverse tree. Never flatten them
+  to this coordinator's root, and never represent Keepverse by `gk-core`
+  alone.
 - **No sibling source in this repository.** Sibling directories are named
   in `.gitignore` and must never be copied or committed here.
 - **Each sibling owns its lifecycle.** History, branches, CI, tests,

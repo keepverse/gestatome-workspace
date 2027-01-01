@@ -1,15 +1,12 @@
-# Independent sibling repositories, following the Keepverse root model.
+# Nested multi-repository workspace.
+#
+# Evidence correction (2027-01-01): Keepverse's own coordinator
+# (gk-workflow) is the root that contains the nine gk-* sibling repos.
+# A top-level gk-* folder in gestatome-workspace is therefore wrong —
+# those repos live inside keepverse/. Only the four top-level sibling
+# checkouts below belong to this coordinator's ignore list.
 /gestatome/
 /keepverse/
-/gk-core/
-/gk-web/
-/gk-forge/
-/gk-fusion/
-/gk-data/
-/gk-content/
-/gk-assets/
-/gk-tests/
-/gk-vcmi/
 /marinara-engine/
 /vcmi/
 
