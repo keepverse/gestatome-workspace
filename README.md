@@ -89,6 +89,62 @@ being narrated over. Play is ephemeral by nature; the tome is not.
 - you want your playthrough to end as something you can keep — a book
   of your deeds, not a scrollback you will never reread.
 
+## Game features
+
+What you can actually do in the game, system by system. Items marked
+**[roadmap]** are the slices still being built (see Roadmap below);
+everything else is implemented in the repositories linked here.
+
+**World & simulation**
+- A persistent simulated world that remembers: location, time, weather,
+  map state, and events survive save/close/reopen (`gk-core` World,
+  WorldSim, Time, Saves, Checkpoint). **[roadmap]** the full
+  close-and-reopen loop is Slice 2.
+- Deterministic receipts: every accepted or refused action is recorded
+  by the engine; refused actions change nothing and are narrated as
+  refusals. **[roadmap]** proven end to end in Slice 1.
+- World maps and sectors you move through turn by turn, with a bridge
+  to natives maps (VCMI fork) speaking the same receipt language.
+  **[roadmap]** Slice 5.
+
+**Characters & progression**
+- Character sheets with 12 absolute attributes, derived stats, status
+  effects, auras, and traits — visible in the browser HUD and actor
+  sheet (`gk-web` lawn view, actor/aptitude sheets, live HUD).
+- Experience, levels, achievements, build presets, and a passive-tree
+  progression system (`gk-core` Progression, Achievements, PassiveTree).
+- Cultivation as the first growth track on the Keepverse profile.
+
+**Combat & encounters**
+- Turn-based party combat on a grid (`gk-core` Battle/Combat, 140+
+  domain files): targeting, damage resolution, status effects,
+  reactions, and loot — all computed by the engine, narrated after the
+  fact.
+- Commanders and parties: recruit companions, assign roles, and watch
+  them act by the same rules as you.
+- Dungeons, expeditions, and seeded encounters (Delve, Dungeon,
+  Expeditions) with loot/trade economies attached.
+
+**Items, trade & economy**
+- Deep item system: affixes, rarities, uniques, gems, containers,
+  crafting-adjacent hooks, and a shop/trade economy with prices the
+  engine computes — never the narrator (`gk-core` Items, Trade).
+- Companion inventory (bag) and trade surfaces in the browser client.
+
+**Storytelling layer**
+- A full roleplay frontend (`marinara-engine`): persistent characters
+  and personas, lorebooks, an AI agent system, scene imagery, prompt
+  engineering, and exportable session data.
+- Narration bound to receipts: the story you read is assembled from
+  what the engine did, turn by turn. **[roadmap]** the exported bound
+  book is Slice 4.
+
+**Multiple worlds, one core**
+- Heroes III profile via the VCMI fork: native adventure-map and
+  legion battles streamed into the same receipt language.
+- PvZ Fusion profile via the Fusion bridge — available as a bridge
+  profile; details in its repository.
+
 ## What's inside
 
 GestaTome is a workspace of independent repositories. Each owns its piece;
