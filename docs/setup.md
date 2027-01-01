@@ -29,12 +29,34 @@ Rules that follow from the shape:
 - Keepverse is **nested**: its nine `gk-*` repos live inside
   `gk-workflow/`, never flattened to the workspace root. `gk-core` alone
   is never shorthand for Keepverse.
-- No submodules anywhere. No coordinator pin manifest, no bootstrap
+- None of our repositories uses submodules. The one exception is inherited:
+  upstream VCMI has four, and the `vcmi` fork keeps them. No coordinator pin manifest, no bootstrap
   framework. Each repo resolves, builds, tests, and releases itself.
 - The coordinator root tracks only docs (README/AGENTS/.gitignore/
   .gitattributes/LICENSE). Sibling source is never committed into it.
 
+## Before you start
+
+Install what the parts you work on need. Git alone is enough to clone.
+
+| Tool | Needed for |
+|---|---|
+| Git, about 2 GB of free disk | Every clone; installed dependencies and builds need several GB more |
+| Node.js 24 | `marinara-engine` (requires `>=24 <27`), `gk-web`, the `gestatome` checks. `gk-web` CI uses Node 22; 24 works too |
+| pnpm | `marinara-engine`. The exact version is in its `package.json` (`packageManager`) |
+| .NET 8 SDK | `gk-core`, `gk-forge`, `gk-vcmi`, `gk-fusion`. A newer SDK also works when the .NET 8 runtime is installed beside it |
+| Python 3.11+, callable as `python` | `gk-core` and `gk-forge` scripts, and the guard tests that start them. Where only `python3` exists, add a `python` alias on `PATH`, or those tests fail |
+| Windows and a PvZ Fusion install | Only the `gk-fusion` injector and launcher |
+| CMake, a C++ toolchain, Qt, Conan | Only `vcmi`; follow its own `docs/developers/Building_*.md` |
+
+If `dotnet` is installed under your home folder and not found, add that
+folder to `PATH` and set `DOTNET_ROOT` to it.
+
 ## Clone it (fresh machine)
+
+The commands work in PowerShell, bash and zsh. Keep the order:
+`gk-workflow` must exist before the nine repositories inside it, because
+Git refuses to clone into a folder that is not empty.
 
 ```powershell
 git clone https://github.com/keepverse/gestatome-workspace.git gestatome-workspace
@@ -54,7 +76,7 @@ git clone https://github.com/keepverse/gk-tests.git gk-workflow/gk-tests
 git clone https://github.com/keepverse/gk-vcmi.git gk-workflow/gk-vcmi
 
 git clone -b keepverse/dev https://github.com/keepverse/marinara-engine.git marinara-engine
-git clone -b keepverse/dev https://github.com/keepverse/vcmi.git vcmi
+git clone -b keepverse/dev --recurse-submodules https://github.com/keepverse/vcmi.git vcmi
 git -C marinara-engine remote add upstream https://github.com/Pasta-Devs/Marinara-Engine.git
 git -C vcmi remote add upstream https://github.com/vcmi/vcmi.git
 ```
@@ -67,8 +89,15 @@ are what put you on the work branches the table below mandates. The
 exist only as fetch sources for absorbing upstream changes into
 `keepverse/dev`; you never clone from them and never push to them.
 
-Private siblings (`gk-data`, `gk-content`) require the credentials normally
-used for those repositories and fail by name without them. There is no
+If `vcmi` was cloned without `--recurse-submodules`, its build fails on
+missing folders. Fix it in place with
+`git -C vcmi submodule update --init --recursive`.
+
+Working in a Git worktree of this coordinator? Siblings are ignored files,
+so a new worktree starts without them and removing the worktree deletes
+them. Clone them again there, and push sibling work before removing it.
+
+Reading every repository needs no credentials; pushing does. There is no
 workspace-wide pin manifest and no coordinator bootstrap script: each
 sibling owns its history, CI, and releases.
 
@@ -92,20 +121,84 @@ are small.
 ## Verify your setup
 
 There is no coordinator bootstrap or check script by design. Setup is
-done when all of the following hold, checked against each sibling's own
-`origin` (never against another local checkout on this machine):
+done when every sibling is on its work branch and level with its own
+`origin` (never compare with another local checkout on this machine).
+
+bash / zsh:
+
+```bash
+for d in gestatome marinara-engine vcmi gk-workflow gk-workflow/gk-*; do
+  git -C "$d" fetch -q origin
+  echo "$d: $(git -C "$d" status -sb | head -1)"
+done
+git -C vcmi submodule status   # four lines, none starting with "-"
+git ls-files                   # only the coordinator docs
+```
+
+PowerShell:
 
 ```powershell
-git -C gestatome branch --show-current                       # main
-git -C marinara-engine branch --show-current                 # keepverse/dev
-git -C vcmi branch --show-current                            # keepverse/dev
-git -C gk-workflow/gk-core fetch origin; git -C gk-workflow/gk-core rev-parse HEAD origin/main
-git ls-files                                                  # only the coordinator docs
+$repos = @('gestatome','marinara-engine','vcmi','gk-workflow') + (Get-ChildItem gk-workflow -Directory -Filter 'gk-*' | ForEach-Object { "gk-workflow/$($_.Name)" })
+foreach ($d in $repos) { git -C $d fetch -q origin; "${d}: $(git -C $d status -sb | Select-Object -First 1)" }
+git -C vcmi submodule status
+git ls-files
 ```
+
+Expect 13 lines: `## keepverse/dev...origin/keepverse/dev` for the two
+forks, `## main...origin/main` for the rest, none ending in `[behind N]`.
 
 If a sibling is behind its `origin`, fast-forward it in that sibling
 (`git -C <sibling> pull --ff-only`) or resolve the conflict there — the
 workspace never pins a second answer.
+
+## Build and run
+
+Each sibling's own guide has the details. These are the shortest commands
+that prove a fresh clone works; run each block from the workspace root.
+
+**Engine server** — answers on `http://127.0.0.1:5088/health`:
+
+```powershell
+cd gk-workflow/gk-core
+dotnet build FusionRpg.slnx
+dotnet run --project src/FusionRpg.Server
+```
+
+**Browser client** — the npm package is two folders down. The build is
+written into the server's `wwwroot`, so build it, then open the server's
+address:
+
+```powershell
+cd gk-workflow/gk-web/web/fusion-rpg-web
+npm ci
+npm run build
+```
+
+**LLM frontend** — answers on `http://127.0.0.1:7860`:
+
+```powershell
+cd marinara-engine
+pnpm install --frozen-lockfile
+pnpm build
+pnpm start
+```
+
+**Product layer** — nothing to install; see "Verify the product repo" below.
+
+### Choosing content packs
+
+The server and the browser client read a list of content packs from
+`gk-data/packs`. The default list is `fantasy` alone. Set
+`KEEPVERSE_PACKS` to load others, in order, for both the client build and
+the server:
+
+```powershell
+$env:KEEPVERSE_PACKS = "fantasy,sunpetal"     # bash: export KEEPVERSE_PACKS=fantasy,sunpetal
+```
+
+`fantasy` covers the legion battle only, so the server log lists the other
+features as `OFF`. That is expected. The rules for combining packs live in
+`gk-workflow/gk-data/README.md`.
 
 ## Daily operations
 
